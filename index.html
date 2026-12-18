@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packhof</title>
+  <style>
+    @font-face {
+      font-family: 'Jost';
+      src: url('resources/Jost-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Jost', Arial, sans-serif;
+      font-weight: 300;
+      background-image: url('resources/full_background.webp');
+      background-size: 100% 100%;
+      background-position: top center;
+      background-repeat: no-repeat;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('resources/top_bg_image_overlay.png');
+      background-size: cover;
+      background-position: top center;
+      background-repeat: no-repeat;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .top-section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 40px;
+      max-width: 900px;
+      width: 90%;
+      margin: 0 auto;
+    }
+
+    .logo {
+      width: 600px;
+      max-width: 100%;
+    }
+
+    .address-section {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+      max-width: 900px;
+      width: 90%;
+      margin: 15px auto 0;
+    }
+
+    .address {
+      text-align: left;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 200px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
+      justify-content: flex-start;
+    }
+
+    .social-links a img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      width: 90%;
+      margin: 60px auto 0;
+      color: #fff;
+    }
+
+    .headline {
+      font-size: 56px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .separator {
+      position: relative;
+      left: 0;
+      width: 150%;
+      height: 14px;
+      background: linear-gradient(to right, #fff 0%, #fff 40%, transparent 100%);
+      margin-bottom: 30px;
+    }
+
+    .subtitle {
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+
+    .text-block {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .second-section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      width: 90%;
+      margin: 60px auto 0;
+      color: #fff;
+    }
+
+    .year-section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      width: 90%;
+      margin: 60px auto 100px;
+      color: #fff;
+    }
+
+    .year-section-grid {
+      display: grid;
+      grid-template-columns: 35% 40% 25%;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .year-section-grid.flipped {
+      direction: rtl;
+    }
+
+    .year-section-grid.flipped .text-left {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .year-section-grid.flipped .image-center {
+      margin: 0 15px;
+    }
+
+    .year-section-grid.flipped .year-right {
+      text-align: right;
+    }
+
+    .year-section .text-left {
+      font-size: 18px;
+      line-height: 1.6;
+      text-align: left;
+      display: table;
+      border-spacing: 0 8px;
+      width: 100%;
+    }
+
+    .year-section .text-left > span {
+      display: table-row;
+    }
+
+    .year-section .text-left .bullet {
+      display: table-cell;
+      width: 10px;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+      padding-right: 5px;
+    }
+
+    .year-section .text-left .text {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    .year-section-title {
+      font-size: 22px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .year-section-grid.flipped .year-section-title {
+      text-align: left;
+    }
+
+    .year-section-grid.flipped .text-left {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .year-section .image-center {
+      width: 100%;
+      justify-self: center;
+      margin: 0 15px;
+    }
+
+    .year-section .year-right {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 180px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .year-section-header {
+      font-size: 42px;
+      font-weight: 500;
+      margin-top: 180px;
+      margin-bottom: 0px;
+      text-align: center;
+    }
+
+    .second-section-separator, .year-section-separator {
+      width: 90%;
+      height: 14px;
+      background: linear-gradient(to left, #fff 0%, transparent 100%);
+      margin-bottom: 30px;
+      margin-left: auto;
+    }
+
+    .year-section-separator.flipped-separator {
+      background: linear-gradient(to right, #fff 0%, transparent 100%);
+      margin-right: auto;
+      margin-left: 0;
+    }
+
+    .year-section-separator {
+      margin-top: 60px;
+    }
+
+    .year-half {
+      opacity: 0.5;
+    }
+
+    .year-full {
+      opacity: 1;
+    }
+
+    .bottom-section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      width: 90%;
+      margin: 150px auto 300px;
+    }
+
+    .bottom-section img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bottom-section-text-left {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      text-align: left;
+      z-index: 1;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 250px;
+    }
+
+    .bottom-section-text-right {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      color: #fff;
+      text-align: left;
+      z-index: 1;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 250px;
+    }
+
+    .bottom-section-header {
+      font-size: 22px;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .bottom-section-header img {
+      width: 24px;
+      height: 24px;
+    }
+
+    footer {
+      text-align: center;
+      color: #fff;
+      font-size: 14px;
+      padding: 40px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="top-section">
+      <img class="logo" src="resources/logo.svg" alt="Packhof Logo">
+    </div>
+    <div class="address-section">
+      <div class="address">
+        <strong>Packhof Kollektiv</strong><br>
+        Ort für Kultur & Begegnung<br>
+        Lohstraße 17<br>
+        34346 Hann. Münden
+        <div class="social-links">
+          <a href="https://www.facebook.com/packhofkollektiv" target="_blank">
+            <img src="resources/facebook.svg" alt="Facebook">
+          </a>
+          <a href="https://www.instagram.com/packhof_kollektiv/" target="_blank">
+            <img src="resources/instagram.svg" alt="Instagram">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <h1 class="headline">Der Packhof &<br>das Kollektiv</h1>
+      <div class="separator"></div>
+      <p class="subtitle">Ein Ort für Begegnung, Kultur und Gemeinschaft.</p>
+      <p class="text-block">Ein buntes Kollektiv aus Kassel und Hann. Münden hat sich zusammengefunden, um dem Packhof nach über 150 Jahren Leerstand wieder Leben einzuhauchen. Durch vielfältige kulturelle Veranstaltungen, offene Formate und kreative Ideen bringen wir diesen historischen Ort wieder zum Strahlen. Der Packhof war lange Zeit vergessen – heute ist er ein lebendiger Treffpunkt für Menschen unterschiedlicher Generationen.</p>
+      <p class="text-block">In enger Kooperation mit der Stadt Hann. Münden vermieten wir auch den Packhof als Veranstaltungsort – insbesondere den Innenhof und den angrenzenden Gastronomieschuppen – für private Feiern, kulturelle Events, Workshops und öffentliche Veranstaltungen. Auf Wunsch bieten wir Service, Catering oder inhaltliche Begleitung an.</p>
+      <p class="text-block">Der Packhof ist für uns mehr als nur ein Ort – er ist ein Stück gelebte Stadtentwicklung. Hier entsteht Raum für Austausch, Gemeinschaft und neue Ideen. Wir freuen uns, diesen besonderen Ort mit Leben zu füllen – und ihn gemeinsam mit euch weiterzuentwickeln.</p>
+    </div>
+    <div class="year-section">
+      <h2 class="year-section-header">Timeline Packhof</h2>
+      <div class="year-section-separator"></div>
+      <div class="year-section-grid">
+        <div>
+          <strong class="year-section-title">Auftakt und erste Erprobung</strong>
+          <div class="text-left">
+            <span><span class="bullet">-</span><span class="text">Start mit einem Pop-up-Event und einem ersten Ausstellungskonzept</span></span>
+            <span><span class="bullet">-</span><span class="text">Sammlung von Eindrücken und Ideen über Feedbacktafeln</span></span>
+            <span><span class="bullet">-</span><span class="text">Erste Konzeptentwürfe zur möglichen Nutzung des Packhofs</span></span>
+            <span><span class="bullet">-</span><span class="text">Beginn der Zusammenarbeit mit der Stadt</span></span>
+            <span><span class="bullet">-</span><span class="text">Eine erste testphase rückte in Aussicht</span></span>
+            <span><span class="bullet">-</span><span class="text">Kleine Weihnachtsfeier als früher gemeinschaftlicher Moment vor Ort</span></span>
+          </div>
+        </div>
+        <img class="image-center" src="resources/Packhof_2023.jpg" alt="Section Image">
+        <div class="year-right"><span class="year-half">20</span><span class="year-full">23</span></div>
+      </div>
+    </div>
+    <div class="year-section">
+      <div class="year-section-separator flipped-separator"></div>
+      <div class="year-section-grid flipped">
+        <div>
+          <strong class="year-section-title">Testen, Öffnen, Beobachten</strong>
+          <div class="text-left">
+            <span><span class="bullet">-</span><span class="text">Gezieltes Erproben verschiedener kultureller Formate und Szenarien</span></span>
+            <span><span class="bullet">-</span><span class="text">Beobachtung: Welche Zielgruppen kommen? Wie verhalten sich Besucher*innen? Was passiert, wenn die Tore offen sind?</span></span>
+            <span><span class="bullet">-</span><span class="text">Der Schuppen im Hof wurde als zentrales Element entdeckt und schrittweise ausgebaut</span></span>
+            <span><span class="bullet">-</span><span class="text">Erste Veranstaltungen an unterschiedlichen Orten auf dem Gelände, u. a. im Pförtnerhaus</span></span>
+            <span><span class="bullet">-</span><span class="text">Durchführung von Open-Air-Kino, Solokonzerten und Ausstellungen</span></span>
+            <span><span class="bullet">-</span><span class="text">Der Packhof wurde zunehmend als offener, experimenteller Kulturort wahrgenommen</span></span>
+            <span><span class="bullet">-</span><span class="text">Das Altstadtfest wurde genutzt, um den Ort stärker ins städtische Leben einzubinden</span></span>
+          </div>
+        </div>
+        <img class="image-center" src="resources/Packhof_2024.png" alt="Section Image">
+        <div class="year-right"><span class="year-half">20</span><span class="year-full">24</span></div>
+      </div>
+    </div>
+    <div class="year-section">
+      <div class="year-section-separator"></div>
+      <div class="year-section-grid">
+        <div>
+          <strong class="year-section-title">Verstetigung und neue Reichweite</strong>
+          <div class="text-left">
+            <span><span class="bullet">-</span><span class="text">Erstes größeres Sommerfest</span></span>
+            <span><span class="bullet">-</span><span class="text">Sommer am Fluss als prägendes Format</span></span>
+            <span><span class="bullet">-</span><span class="text">Gründung des Werra-Welle-Vereins</span></span>
+            <span><span class="bullet">-</span><span class="text">Durchführung eines Handwerksmarkts</span></span>
+            <span><span class="bullet">-</span><span class="text">Zunehmend externe Anfragen für Veranstaltungen und Kooperationen</span></span>
+            <span><span class="bullet">-</span><span class="text">Der Packhof wurde stärker als eigenständiger Ort mit Profil wahrgenommen</span></span>
+          </div>
+        </div>
+        <img class="image-center" src="resources/Packhof_2025.png" alt="Section Image">
+        <div class="year-right"><span class="year-half">20</span><span class="year-full">25</span></div>
+      </div>
+    </div>
+    <div class="bottom-section">
+      <img src="resources/bottom_logo.png" alt="Bottom Logo">
+      <div class="bottom-section-text-left">
+        <div class="bottom-section-header" style="text-transform: uppercase;">Wie & wo<br>findet<br>man uns</div>
+      </div>
+      <div class="bottom-section-text-right">
+        <div class="bottom-section-header">
+          <img src="resources/contact.svg" alt="Contact">
+          KONTAKT:
+        </div>
+        hallo(at)packhof-kollektiv.de<br><br>
+        <div class="bottom-section-header">
+          <a href="https://maps.app.goo.gl/T2z9fUKbhmghbbjh7" target="_blank">
+            <img src="resources/map.svg" alt="Map">
+          </a>
+          ANFAHRT:
+        </div>
+        Kultur- und Eventhaus<br>
+        Lohstrasse 17<br>
+        34346 Hann. Münden<br><br>
+        <a href="impressum.html" class="bottom-section-header">IMPRESSUM</a>
+        <div class="social-links" style="margin-top: 20px;">
+          <a href="https://www.facebook.com/packhofkollektiv" target="_blank">
+            <img src="resources/facebook.svg" alt="Facebook">
+          </a>
+          <a href="https://www.instagram.com/packhof_kollektiv/" target="_blank">
+            <img src="resources/instagram.svg" alt="Instagram">
+          </a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      all rights reserved | KOLLEKTIV PACKHOF | 2026
+    </footer>
+  </div>
+</body>
+</html>

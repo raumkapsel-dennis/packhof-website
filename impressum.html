@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressum - Packhof</title>
+  <link rel="icon" type="image/webp" href="resources/fav.webp"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @font-face {
+      font-family: 'Jost';
+      src: url('resources/Jost-VariableFont_wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    body {
+      font-family: 'Jost', Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('resources/full_background.webp');
+      background-size: 100% 100%;
+      background-position: top center;
+      background-repeat: no-repeat;
+      color: #fff;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('resources/top_bg_image_overlay.png');
+      background-size: cover;
+      background-position: top center;
+      background-repeat: no-repeat;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      min-height: calc(100vh - 300px);
+      max-width: 800px;
+      width: 90%;
+      margin: 150px auto 150px;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    strong {
+      font-weight: 500;
+    }
+
+    a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 40px;
+      font-size: 16px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-overlay"></div>
+  <div class="content">
+    <h1>Impressum</h1>
+    <p><strong>Packhof Kollektiv UG (haftungsbeschränkt)</strong><br>
+    Sydekumstr. 17<br>
+    34346 Hann. Münden<br>
+    E-Mail: hallo@packhof-kollektiv.de</p>
+    <p><strong>Vertreten durch die Geschäftsführer:</strong><br>
+    Fritz Fehrensen<br>
+    Flo Hager<br>
+    Dennis Stein-Schomburg</p>
+    <a href="index.html" class="back-link">← Zurück</a>
+  </div>
+</body>
+</html>
